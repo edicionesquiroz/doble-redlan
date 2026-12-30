@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Red LAN - Vivienda de Dos Pisos | SISE</title>
+  <style>
+    :root {
+      --azul-oscuro: #08172b;
+      --azul-medio: #102f51;
+      --celeste: #079fca;
+      --celeste-claro: #27c4e6;
+      --fondo: #f4f8fc;
+      --texto: #10243d;
+      --gris: #5b6d82;
+      --borde: #dce5ef;
+      --blanco: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--texto);
+      background: var(--blanco);
+      line-height: 1.6;
+    }
+
+    .contenedor {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Barra superior */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 14px 0;
+      border-bottom: 2px solid var(--celeste);
+    }
+    .barra {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--celeste-claro); }
+    nav a {
+      color: #dbe7f3;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: 14px;
+    }
+    nav a:hover { color: var(--celeste-claro); }
+
+    /* Portada principal */
+    .portada {
+      background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
+      color: var(--blanco);
+      padding: 60px 0;
+    }
+    .portada-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .etiqueta {
+      display: inline-block;
+      background: rgba(39, 196, 230, 0.15);
+      color: var(--celeste-claro);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .portada h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .portada p {
+      color: #c9d8e8;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    .datos-rapidos {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .dato {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(39, 196, 230, 0.3);
+    }
+    .dato b {
+      display: block;
+      font-size: 20px;
+      color: var(--celeste-claro);
+    }
+    .dato span { font-size: 12px; color: #dbe7f3; }
+
+    /* Secciones */
+    section { padding: 56px 0; }
+    .fondo-suave { background: var(--fondo); }
+    .titulo-seccion {
+      margin-bottom: 28px;
+      border-left: 4px solid var(--celeste);
+      padding-left: 14px;
+    }
+    .titulo-seccion small {
+      color: var(--celeste);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .titulo-seccion h2 { font-size: 26px; margin-top: 2px; }
+
+    /* Espacios para imágenes */
+    .caja-imagen {
+      background: #e9f2fa;
+      border: 2px dashed var(--celeste);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .caja-imagen img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: #d7e6f5;
+    }
+    .caja-imagen p {
+      font-size: 12px;
+      color: var(--gris);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* Cuadrículas */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .tarjeta {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .tarjeta h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: var(--azul-oscuro);
+    }
+    .tarjeta p, .tarjeta li {
+      font-size: 14px;
+      color: var(--gris);
+    }
+    .tarjeta ul { padding-left: 18px; margin-top: 8px; }
+
+    /* Tablas */
+    .tabla-contenedor {
+      overflow-x: auto;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--borde);
+      font-size: 14px;
+    }
+    tr:nth-child(even) td { background: #f9fcff; }
+    .ip {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: var(--celeste);
+    }
+    .estado-ok {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    /* Contenedor de Video */
+    .video-caja {
+      background: var(--azul-oscuro);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      color: var(--blanco);
+    }
+    .video-caja video {
+      width: 100%;
+      max-height: 450px;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+    .video-caja p {
+      font-size: 13px;
+      color: #cbd8e6;
+      margin-top: 10px;
+    }
+
+    /* Pie académico */
+    footer {
+      background: var(--azul-oscuro);
+      color: #cbd8e6;
+      text-align: center;
+      padding: 32px 16px;
+      font-size: 14px;
+    }
+    footer strong { color: var(--celeste-claro); font-size: 16px; }
+
+    @media (max-width: 800px) {
+      .portada-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      nav a { margin-left: 0; margin-right: 10px; }
+    }
+
+    /* PANTALLA DE INICIO DE SESIÓN */
+    .login-pantalla {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #08172b, #102f51);
+    }
+    .login-caja {
+      width: 100%;
+      max-width: 390px;
+      background: white;
+      padding: 38px;
+      border-radius: 18px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.35);
+    }
+    .login-logo {
+      text-align: center;
+      color: #079fca;
+      font-size: 27px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .login-caja h2 {
+      text-align: center;
+      color: #08172b;
+      margin-bottom: 5px;
+    }
+    .login-subtitulo {
+      text-align: center;
+      color: #5b6d82;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+    .login-caja label {
+      display: block;
+      font-weight: 600;
+      margin: 15px 0 6px;
+      color: #10243d;
+    }
+    .login-caja input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce5ef;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+    }
+    .login-caja input:focus {
+      border-color: #079fca;
+      box-shadow: 0 0 0 3px rgba(7,159,202,.12);
+    }
+    .login-boton {
+      width: 100%;
+      margin-top: 23px;
+      padding: 14px;
+      background: #079fca;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .login-boton:hover { background: #087da0; }
+    .login-error {
+      color: #dc2626;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .login-pie {
+      text-align: center;
+      font-size: 12px;
+      color: #718096;
+      margin-top: 22px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="login-pantalla" id="pantallaLogin">
+    <div class="login-caja">
+      <div class="login-logo">SISE</div>
+      <h2>Bienvenido</h2>
+      <p class="login-subtitulo">Proyecto de Red LAN - Vivienda de Dos Pisos</p>
+
+      <form onsubmit="iniciarSesion(event)">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" placeholder="Ingresa tu usuario" required>
+
+        <label for="contrasena">Contraseña</label>
+        <input type="password" id="contrasena" placeholder="Ingresa tu contraseña" required>
+
+        <button class="login-boton" type="submit">INGRESAR</button>
+        <p class="login-error" id="mensajeError"></p>
+      </form>
+
+      <div class="login-pie">INSTITUTO SISE · PROYECTO 2026</div>
+    </div>
+  </div>
+
+  <div id="contenido" hidden>
+
+  <header>
+    <div class="contenedor barra">
+      <div class="logo">INSTITUTO <span>SISE</span> · RED LAN</div>
+      <nav>
+        <a href="#propuesta">Propuesta</a>
+        <a href="#topologia">Topología</a>
+        <a href="#equipos">Equipos</a>
+        <a href="#pisos">Pisos</a>
+        <a href="#tabla-ip">Tabla IP</a>
+        <a href="#pruebas">Pruebas</a>
+        <a href="#video">Video</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PORTADA -->
+  <div class="portada">
+    <div class="contenedor portada-grid">
+      <div>
+        <span class="etiqueta">PROYECTO INNOVADOR I · CICLO II · 2026</span>
+        <h1>Diseño de una Red LAN Cableada para Vivienda de Dos Pisos</h1>
+        <p>Propuesta técnica de conectividad cableada mediante topología en estrella y direccionamiento IPv4 organizado para integrar los equipos del primer y segundo nivel.</p>
+        <div class="datos-rapidos">
+          <div class="dato"><b>2</b><span>Pisos conectados</span></div>
+          <div class="dato"><b>8</b><span>Equipos finales</span></div>
+          <div class="dato"><b>Cat 6</b><span>Cableado UTP</span></div>
+        </div>
+      </div>
+
+      <div class="caja-imagen">
+        <img src="cableado cisco.jpeg" alt="Esquema general de red LAN">
+        <p>Esquema general de la infraestructura de red</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. PROPUESTA Y OBJETIVOS -->
+  <section id="propuesta">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <small>01 · Presentación</small>
+        <h2>Descripción y objetivos del proyecto</h2>
+      </div>
+      <div class="grid-2">
+        <div class="tarjeta">
+          <h3>¿De qué trata el proyecto?</h3>
+          <p>Este proyecto consiste en implementar una red de área local (LAN) cableada para una vivienda de dos pisos, conectando 5 laptops, 2 televisores y 1 impresora hacia un punto central.</p>
+          <p style="margin-top:10px;">El objetivo es contar con una conexión estable sin caídas de señal entre pisos, compartir la impresora en red y mantener todas las direcciones IP identificadas dentro de la subred <strong>192.168.1.0/24</strong>.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Objetivos específicos</h3>
+          <ul>
+            <li>Organizar el cableado estructurado con UTP categoría 6 entre el primer y segundo piso.</li>
+            <li>Centralizar los enlaces mediante un Switch Cisco Catalyst 2960-24 y un Router Cisco 1941.</li>
+            <li>Asignar direcciones IP fijas para evitar conflictos entre dispositivos.</li>
+            <li>Habilitar el acceso compartido a la impresora desde cualquier equipo autorizado.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TOPOLOGÍA -->
+  <section id="topologia" class="fondo-suave">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <small>02 · Arquitectura</small>
+        <h2>Topología en estrella</h2>
+      </div>
+      <div class="grid-2">
+        <div class="tarjeta">
+          <h3>Justificación de la topología</h3>
+          <p>Se eligió la <strong>topología en estrella</strong> porque todos los dispositivos de ambos pisos se conectan directamente a un switch central ubicado en el primer nivel.</p>
+          <ul>
+            <li>Facilita detectar fallas en un cable o puerto específico.</li>
+            <li>Si un enlace falla, los demás equipos siguen funcionando.</li>
+            <li>Permite ampliar la red agregando nuevos puntos en puertos libres.</li>
+          </ul>
+        </div>
+
+        <div class="caja-imagen">
+          <img src="red1.jpeg" alt="Diagrama de topología en estrella">
+          <p>Diagrama de topología en estrella hacia Switch Cisco 2960-24</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EQUIPOS Y TABLA DE MATERIALES -->
+  <section id="equipos">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <small>03 · Recursos</small>
+        <h2>Equipos y materiales utilizados</h2>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="caja-imagen">
+          <img src="rauter.jpeg" alt="Router y Switch Cisco">
+          <p>Router Cisco 1941 y Switch 2960-24</p>
+        </div>
+        <div class="caja-imagen">
+          <img src="lan.jpeg" alt="Cableado UTP Cat 6">
+          <p>Cableado estructurado UTP Cat 6</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Seguridad y mantenimiento</h3>
+          <ul>
+            <li>Cambio de contraseñas por defecto en router y switch.</li>
+            <li>Etiquetado de cables en ambos extremos.</li>
+            <li>Uso de canaletas para proteger el recorrido vertical entre pisos.</li>
+            <li>Revisión periódica de conectores RJ45 y puertos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Equipo / Material</th>
+              <th>Cantidad</th>
+              <th>Función en la red</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Router Cisco 1941</td><td>1 unidad</td><td>Puerta de enlace (192.168.1.1) y salida de red</td></tr>
+            <tr><td>02</td><td>Switch Cisco 2960-24</td><td>1 unidad</td><td>Punto central de conexión Ethernet (24 puertos)</td></tr>
+            <tr><td>03</td><td>Cable UTP Categoría 6</td><td>Según metraje</td><td>Medio físico de transmisión entre pisos</td></tr>
+            <tr><td>04</td><td>Laptops</td><td>5 unidades</td><td>Estaciones de trabajo y estudio</td></tr>
+            <tr><td>05</td><td>Televisores Smart TV</td><td>2 unidades</td><td>Equipos multimedia conectados por cable</td></tr>
+            <tr><td>06</td><td>Impresora de red</td><td>1 unidad</td><td>Recurso compartido para toda la vivienda</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DISTRIBUCIÓN POR PISOS -->
+  <section id="pisos" class="fondo-suave">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <small>04 · Ubicación física</small>
+        <h2>Distribución por niveles</h2>
+      </div>
+      <div class="grid-2">
+        <div class="tarjeta">
+          <h3>Primer piso (Planta 01)</h3>
+          <ul>
+            <li><strong>Router Cisco 1941:</strong> <span class="ip">192.168.1.1</span></li>
+            <li><strong>Switch Cisco 2960-24:</strong> <span class="ip">192.168.1.2</span></li>
+            <li><strong>Impresora compartida:</strong> <span class="ip">192.168.1.10</span></li>
+            <li><strong>TV Piso 1:</strong> <span class="ip">192.168.1.11</span></li>
+            <li><strong>Laptop Piso 1:</strong> <span class="ip">192.168.1.12</span></li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Segundo piso (Planta 02)</h3>
+          <ul>
+            <li><strong>Laptop 1 Piso 2:</strong> <span class="ip">192.168.1.13</span></li>
+            <li><strong>Laptop 2 Piso 2:</strong> <span class="ip">192.168.1.14</span></li>
+            <li><strong>TV Piso 2:</strong> <span class="ip">192.168.1.15</span></li>
+            <li><strong>Laptop 3 Piso 2:</strong> <span class="ip">192.168.1.16</span></li>
+            <li><strong>Laptop 4 Piso 2:</strong> <span class="ip">192.168.1.17</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TABLA DE DIRECCIONAMIENTO IP -->
+  <section id="tabla-ip">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <small>05 · Configuración lógica</small>
+        <h2>Plan de direccionamiento IP (192.168.1.0/24)</h2>
+      </div>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>N.º</th>
+              <th>Dispositivo</th>
+              <th>Dirección IP</th>
+              <th>Máscara de subred</th>
+              <th>Puerta de enlace</th>
+              <th>Ubicación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Router Cisco 1941</td><td class="ip">192.168.1.1</td><td>255.255.255.0</td><td>—</td><td>Primer piso</td></tr>
+            <tr><td>02</td><td>Switch Cisco 2960-24</td><td class="ip">192.168.1.2</td><td>255.255.255.0</td><td>192.168.1.1</td><td>Primer piso</td></tr>
+            <tr><td>03</td><td>Impresora</td><td class="ip">192.168.1.10</td><td>255.255.255.0</td><td>192.168.1.1</td><td>Primer piso</td></tr>
+            <tr><td>04</td><td>TV Piso 1</td><td class="ip">192.168.1.11</td><td>255.255.255.0</td><td>192.168.1.1</td><td>Primer piso</td></tr>
+            <tr><td>05</td><td>Laptop Piso 1</td><td class="ip">192.168.1.12</td><td>255.255.255.0</td><td>192.168.1.1</td><td>Primer piso</td></tr>
+            <tr><td>06</td><td>Laptop 1 Piso 2</td><td class="ip">192.168.1.13</td><td>255.255.255.0</td><td>192.168.1.1</td><td>Segundo piso</td></tr>
+            <tr><td>07</td><td>Laptop 2 Piso 2</td><td class="ip">192.168.1.14</td><td>255.255.255.0</td><td>192.168.1.1</td><td>Segundo piso</td></tr>
+            <tr><td>08</td><td>TV Piso 2</td><td class="ip">192.168.1.15</td><td>255.255.255.0</td><td>192.168.1.1</td><td>Segundo piso</td></tr>
+            <tr><td>09</td><td>Laptop 3 Piso 2</td><td class="ip">192.168.1.16</td><td>255.255.255.0</td><td>192.168.1.1</td><td>Segundo piso</td></tr>
+            <tr><td>10</td><td>Laptop 4 Piso 2</td><td class="ip">192.168.1.17</td><td>255.255.255.0</td><td>192.168.1.1</td><td>Segundo piso</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRUEBAS DE CONECTIVIDAD -->
+  <section id="pruebas" class="fondo-suave">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <small>06 · Verificación técnica</small>
+        <h2>Pruebas de conectividad y simulación</h2>
+      </div>
+      <div class="grid-2">
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Origen</th>
+                <th>Destino</th>
+                <th>Comando / Prueba</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Laptop Piso 1</td>
+                <td>Router (<span class="ip">192.168.1.1</span>)</td>
+                <td><code>ping 192.168.1.1</code></td>
+                <td><span class="estado-ok">Exitoso (0% pérdida)</span></td>
+              </tr>
+              <tr>
+                <td>Laptop 1 Piso 2</td>
+                <td>Impresora (<span class="ip">192.168.1.10</span>)</td>
+                <td><code>ping 192.168.1.10</code></td>
+                <td><span class="estado-ok">Exitoso (0% pérdida)</span></td>
+              </tr>
+              <tr>
+                <td>Laptop 4 Piso 2</td>
+                <td>Laptop Piso 1 (<span class="ip">192.168.1.12</span>)</td>
+                <td><code>ping 192.168.1.12</code></td>
+                <td><span class="estado-ok">Exitoso (0% pérdida)</span></td>
+              </tr>
+              <tr>
+                <td>TV Piso 2</td>
+                <td>Puerta de enlace (<span class="ip">192.168.1.1</span>)</td>
+                <td>Acceso a red local</td>
+                <td><span class="estado-ok">Conectado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="caja-imagen">
+          <img src="lan.jpeg" alt="Captura de pruebas de conectividad o simulación en Packet Tracer">
+          <p>Evidencia de simulación / prueba de conectividad (pruebas.jpeg)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. VIDEO DEMOSTRATIVO -->
+  <section id="video">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <small>07 · Sustentación audiovisual</small>
+        <h2>Video demostrativo del proyecto</h2>
+      </div>
+      <div class="video-caja">
+        <!-- GUARDA TU VIDEO COMO mi-video.mp4 EN LA MISMA CARPETA -->
+        <video controls poster="video.mp4">
+          <source src="video.mp4" type="video/mp4">
+          Tu navegador no soporta la reproducción de video.
+        </video>
+        <p>Coloca aquí tu archivo <strong>mi-video.mp4</strong> en la misma carpeta del HTML.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <strong>INSTITUTO SISE</strong><br>
+    Proyecto Innovador I · Ciclo II · Docente: Ing. Eduardo Angeles Aldave · 2026
+  </footer>
+
+  </div>
+
+  <script>
+    function iniciarSesion(event) {
+      event.preventDefault();
+
+      const usuario = document.getElementById("usuario").value.trim();
+      const clave = document.getElementById("contrasena").value;
+      const mensaje = document.getElementById("mensajeError");
+
+      if (usuario === "admin" && clave === "admin123") {
+        entrar("Administrador");
+      } else if (usuario === "usuario" && clave === "user123") {
+        entrar("Usuario");
+      } else {
+        mensaje.textContent = "Usuario o contraseña incorrectos.";
+      }
+    }
+
+    function entrar(tipo) {
+      document.getElementById("pantallaLogin").style.display = "none";
+      document.getElementById("contenido").hidden = false;
+      console.log("Sesión iniciada como: " + tipo);
+    }
+  </script>
+
+</body>
+</html>
